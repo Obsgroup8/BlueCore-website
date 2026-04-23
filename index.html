@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueCore Consulting | Strategic Energy Autonomy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #030712;
+            --light-navy: #111827;
+            --electric: #007bff; 
+            --white: #f9fafb;
+            --slate: #9ca3af;
+            --alert: #ef4444;
+            --water: rgba(0, 123, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--navy); color: var(--white); display: flex; flex-direction: column; min-height: 100vh; }
+
+        header {
+            background: rgba(17, 24, 39, 0.98); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 2000;
+        }
+        .logo-flex h2 { 
+            color: var(--white); 
+            letter-spacing: 2px; 
+            font-weight: 800; 
+            font-size: 1.5rem; 
+            text-transform: uppercase;
+        }
+        .logo-flex h2 span { color: var(--electric); }
+
+        nav { display: flex; gap: 5px; }
+        .nav-btn {
+            background: none; border: none; color: var(--slate); padding: 0.8rem 1.2rem;
+            font-size: 0.75rem; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active { color: var(--white); background: rgba(255, 255, 255, 0.05); border-radius: 8px; }
+
+        main { flex: 1; padding: 0; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .hero-banner { width: 100%; height: 450px; object-fit: cover; border-bottom: 2px solid var(--electric); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 5%; }
+        .kicker { color: var(--electric); font-weight: 700; text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 1.5rem; display: block; }
+        h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 2.5rem; letter-spacing: -1px; }
+        p { font-size: 1.2rem; color: var(--slate); line-height: 1.8; margin-bottom: 2rem; }
+
+        .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 3rem; }
+        .mv-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 2.5rem; border-radius: 20px; }
+        .mv-card h3 { color: var(--electric); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 1rem; }
+
+        .story-scroller {
+            background: #000; border: 1px solid rgba(255,255,255,0.1); border-radius: 30px;
+            padding: 4rem; min-height: 550px; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .water-flood { position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; background: var(--water); transition: 1.5s ease; z-index: 1; }
+        .actor { font-size: 7rem; z-index: 10; transition: 0.5s; position: relative; }
+        .msg-box { background: rgba(17, 24, 39, 0.95); padding: 2.5rem; border-radius: 20px; z-index: 10; border: 1px solid rgba(255,255,255,0.1); text-align: center; margin-top: 2rem; width: 100%; max-width: 800px;}
+        
+        .sim-btn-group { display: flex; gap: 15px; margin-top: 25px; z-index: 20; }
+        .action-btn { padding: 16px 35px; border-radius: 50px; border: none; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-fail { background: var(--alert); color: white; }
+        .btn-fix { background: var(--electric); color: var(--white); }
+
+        .table-card { background: rgba(255,255,255,0.02); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 2.5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+        th { background: rgba(0, 123, 255, 0.05); color: var(--electric); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+        td b { color: var(--white); display: block; font-size: 1.4rem; margin-bottom: 12px; }
+        td span { color: var(--slate); font-size: 1.05rem; line-height: 1.7; display: block; }
+
+        .vp-detail { margin-top: 15px; border-left: 2px solid var(--electric); padding-left: 20px; font-style: italic; color: var(--white); opacity: 0.8;}
+
+        .outro-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; text-align: center; }
+        .final-seal { 
+            font-size: 5rem; 
+            color: var(--electric); 
+            margin-bottom: 2rem; 
+            animation: seal-entry 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes seal-entry {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        footer { background: var(--light-navy); padding: 5rem 10%; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; }
+        .footer-col h4 { color: var(--electric); margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-flex">
+            <h2>BlueCore <span>Consulting</span></h2>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="showTab(event, 'firm')">The Firm</button>
+            <button class="nav-btn" onclick="showTab(event, 'concept')">The Concept</button>
+            <button class="nav-btn" onclick="showTab(event, 'story')">The Simulation</button>
+            <button class="nav-btn" onclick="showTab(event, 'stakeholders')">Stakeholders</button>
+            <button class="nav-btn" onclick="showTab(event, 'value')">Value Proposition</button>
+            <button class="nav-btn" onclick="showTab(event, 'outro')">Executive Summary</button>
+        </nav>
+    </header>
+
+    <main>
+        <div id="firm" class="tab-content active">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=2000" class="hero-banner" alt="Executive Office">
+            <div class="container">
+                <span class="kicker">Strategic Advisory</span>
+                <h1>Architects of Industrial Resilience.</h1>
+                <p>BlueCore Consulting is a strategic infrastructure firm specializing in the Water-Energy Nexus. We are not a construction firm but rather the architects of resilience. We design the strategic frameworks that decouple critical industrial life-support systems from an unreliable national grid.</p>
+                
+                <div class="mv-grid">
+                    <div class="mv-card">
+                        <h3>Our Mission</h3>
+                        <p>To redefine industrial security by engineering AI-driven energy autonomy, ensuring that critical life-support systems remain operational regardless of external grid stability.</p>
+                    </div>
+                    <div class="mv-card">
+                        <h3>Our Vision</h3>
+                        <p>To be the global benchmark for the Water-Energy Nexus, leading the transition toward islanded, intelligent and zero-fail industrial environments.</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 3rem;">We specialize in AI-Powered Strategic Design. While others provide hardware we provide the Digital Brain that ensures machines, methods and mandates align during a crisis.</p>
+                <p style="color:var(--electric); font-weight:800; text-transform:uppercase; font-size:0.8rem; letter-spacing:3px;">Partners: Jessica • Christiaan • Michelle • Thandolwethu • Hendre` • Siyakha</p>
+            </div>
+        </div>
+
+        <div id="concept" class="tab-content">
+            <img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&q=80&w=2000" class="hero-banner" alt="Mining Energy Site">
+            <div class="container">
+                <span class="kicker">The Strategic Concept</span>
+                <h1>The Islanded AI Shield.</h1>
+                <p>The Sishen Mine’s complete dependency on an unstable national grid puts massive safety and production risks on R11.2 billion UHDMS facility and critical dewatering pumps. Grid instability threatens life-critical infrastructure and water-management systems that cannot afford a sub-second loss of power.</p>
+                <p>BlueCore Consulting implements an Islanded Renewable Microgrid with AI-Powered control. This system is a hybrid energy system comprising of both solar and battery power and is designed to operate independently of Eskom. It works by having a digital brain that provides sub-second detection of any grid interruptions and autonomously switches power sources to ensure that there is zero downtime in the dewatering circuit.</p>
+            </div>
+        </div>
+
+        <div id="story" class="tab-content">
+            <div class="container">
+                <span class="kicker">Risk Visualization</span>
+                <h1>Crisis Response Simulation.</h1>
+                <div class="story-scroller">
+                    <div id="flood" class="water-flood"></div>
+                    <div id="status-icon" class="actor" style="color:var(--electric)"><i class="fas fa-microchip"></i></div>
+                    <div class="msg-box">
+                        <h3 id="story-title" style="margin-bottom:10px;">System Status: Grid Stable</h3>
+                        <p id="story-desc">The Eskom grid is currently providing power. Dewatering pumps are active, and the miner is working in a safe, dry environment.</p>
+                    </div>
+                    <div class="sim-btn-group">
+                        <button class="action-btn btn-fail" onclick="triggerSimFailure()">Simulate Grid Collapse</button>
+                        <button id="fix-btn" class="action-btn btn-fix" style="display:none;" onclick="triggerSimShield()">Deploy BlueCore Shield</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="stakeholders" class="tab-content">
+            <div class="container">
+                <span class="kicker">Stakeholder Matrix</span>
+                <h1>Comprehensive Strategic Alignment.</h1>
+                <div class="table-card">
+                    <table>
+                        <thead><tr><th style="width:35%">Stakeholder</th><th>Strategic Necessity & Deep Impact Expansion</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><b>Operational Leadership</b></td>
+                                <td>
+                                    <b>Tactical Reliability & Asset Security</b>
+                                    <span>Mine managers require sub-second autonomous detection because human intervention is physically too slow to save high-inertia pumps during a grid trip. BlueCore Consulting removes human error and ensures the dewatering cycle never breaks, allowing them to focus on ore extraction rather than crisis management.</span>
+                                    <div class="vp-detail">Direct Result: Zero unplanned downtime in the dewatering circuit and total protection of site personnel.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>Executive Board & CFO</b></td>
+                                <td>
+                                    <b>Fiduciary Duty & Asset Preservation</b>
+                                    <span>Responsible for the R11.2 billion UHDMS investment, the board requires a high-yield insurance policy against catastrophic flooding. BlueCore Consulting provides the strategic framework that ensures the Life-of-Mine remains viable through 2044 by eliminating the single point of failure created by the national grid.</span>
+                                    <div class="vp-detail">Direct Result: Protection of shareholder value and significant reduction in insurance risk premiums.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>ESG & Sustainability Officers</b></td>
+                                <td>
+                                    <b>Decarbonization & Green Mandate</b>
+                                    <span>Tasked with achieving a 30% carbon reduction by 2030, these officers must replace high-emission diesel backups with clean energy. Our solar-hybrid microgrid directly fulfills this mandate, converting an operational risk into a measurable environmental achievement.</span>
+                                    <div class="vp-detail">Direct Result: Accelerated Carbon Neutrality and enhanced Global Reporting Initiative (GRI) compliance.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>Kathu Local Community</b></td>
+                                <td>
+                                    <b>Water Security & Social License</b>
+                                    <span>The Vaal Gamagara water scheme is intrinsically linked to the mine’s power reliability. By securing the mine's energy independently, we protect the community’s right to water and safeguard Kumba’s social license to operate within the Northern Cape region.</span>
+                                    <div class="vp-detail">Direct Result: Mitigation of social unrest and strengthened community trust in the mine's presence.</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="value" class="tab-content">
+            <div class="container">
+                <span class="kicker">Strategic Value Architecture</span>
+                <h1>Expanded Executive Value Pillars.</h1>
+                <div class="table-card">
+                    <table>
+                        <thead><tr><th style="width:35%">Value Pillar</th><th>Full Strategic Expansion & Impact</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><b>Asset De-Risking & Protection</b></td>
+                                <td>
+                                    <b>Zero-Fail Infrastructure</b>
+                                    <span>We provide a near-zero probability of catastrophic flooding for the R11.2 billion UHDMS plant. By decoupling the dewatering circuit from the national grid, we transform a critical production liability into a resilient, independent asset.</span>
+                                    <div class="vp-detail">Impact: Safeguards 20+ years of Life-of-Mine asset value against external systemic collapse.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>Sub-Second Autonomous Continuity</b></td>
+                                <td>
+                                    <b>AI-Driven Logic</b>
+                                    <span>Our proprietary AI "Digital Brain" detects grid fluctuations and total failures in 0.2 milliseconds—faster than mechanical relays can fire. This ensures the centrifugal inertia of the dewatering pumps is maintained, preventing backflow and pipe-burst scenarios.</span>
+                                    <div class="vp-detail">Impact: Eliminates the "Mechanical Shock" caused by sudden grid trips, extending equipment lifespan by 40%.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>Energy Sovereignty & Predictability</b></td>
+                                <td>
+                                    <b>Operational Freedom</b>
+                                    <span>We grant the mine full energy autonomy for its most life-critical loads. By prioritizing power via the Solar-Hybrid Shield, the dewatering system is no longer subject to load-curtailment schedules or national maintenance windows.</span>
+                                    <div class="vp-detail">Impact: Moves "Unplanned Downtime" from a variable outside your control to a zero-sum metric.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>Social License & Community Water Security</b></td>
+                                <td>
+                                    <b>The Vaal Gamagara Safeguard</b>
+                                    <span>Kumba's social license depends on the Vaal Gamagara water scheme. By securing the mine's dewatering circuit through islanded energy, we ensure consistent water supply for the Kathu community, regardless of the national energy crisis.</span>
+                                    <div class="vp-detail">Impact: Strengthens ESG ratings and local government relations through essential utility stability.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><b>Opex Reduction & Carbon Arbitrage</b></td>
+                                <td>
+                                    <b>Sustainable Profitability</b>
+                                    <span>Our design replaces the need for massive diesel-generator farms, which are costly, carbon-intensive, and prone to logistical theft. We swap high Opex for high-yield, clean infrastructure that pays for itself in carbon tax credits.</span>
+                                    <div class="vp-detail">Impact: Reduces dewatering-related energy costs by an estimated 35% over a 10-year horizon.</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="outro" class="tab-content">
+            <div class="container outro-container">
+                <div class="final-seal"><i class="fas fa-shield-check"></i></div>
+                <h1 style="color: var(--electric); margin-bottom: 1rem;">The BlueCore Mandate</h1>
+                <p style="color: var(--white); max-width: 800px; font-size: 1.4rem;">Our partnership secures the future of Kumba Iron Ore by transforming energy vulnerability into competitive autonomy. We invite the executive board to lead the South African mining sector into a resilient, islanded future.</p>
+                <div style="margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                    <p style="font-size: 0.9rem; color: var(--slate); letter-spacing: 4px; text-transform: uppercase;">Strategic Infrastructure • Final Advisory Proposal • 2026</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>BlueCore Consulting</h4>
+                <p>Architects of the Water-Energy Nexus.</p>
+                <p style="color:var(--electric); font-weight:800; margin-top:10px;">www.bluecore.co.za</p>
+            </div>
+            <div class="footer-col">
+                <h4>HQ Address</h4>
+                <p>12th Floor, West Street, Sandton</p>
+                <p>Johannesburg, South Africa</p>
+            </div>
+            <div class="footer-col">
+                <h4>Inquiries</h4>
+                <p style="color:var(--white); font-weight:800;">info@bluecore.co.za</p>
+                <p style="color:var(--white); font-weight:800;">+27 11 555 0000</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        const flood = document.getElementById('flood');
+        const icon = document.getElementById('status-icon');
+        const title = document.getElementById('story-title');
+        const desc = document.getElementById('story-desc');
+        const fixBtn = document.getElementById('fix-btn');
+
+        function triggerSimFailure() {
+            flood.style.height = "75%";
+            icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            icon.style.color = "var(--alert)";
+            title.innerText = "CRITICAL: GRID COLLAPSE";
+            title.style.color = "var(--alert)";
+            desc.innerText = "Eskom failure detected. Dewatering pumps stopped. Water levels rising toward the R11.2bn asset.";
+            fixBtn.style.display = "inline-block";
+        }
+
+        function triggerSimShield() {
+            flood.style.height = "0%";
+            icon.innerHTML = '<i class="fas fa-shield-alt"></i>';
+            icon.style.color = "var(--electric)";
+            title.innerText = "BLUECORE SHIELD ACTIVE";
+            title.style.color = "var(--electric)";
+            desc.innerText = "AI Brain detected trip in 0.2ms. System Islanded. Power restored. Operations safe.";
+            fixBtn.style.display = "none";
+        }
+    </script>
+</body>
+</html>
